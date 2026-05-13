@@ -1,72 +1,43 @@
-# Principal Component Analysis (PCA)
-
-# Import Libraries
+import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-
-from sklearn.datasets import make_blobs
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
+from sklearn.datasets import make_blobs
 
-# Dataset
-X, y = make_blobs(
+X,y=make_blobs(
     n_samples=200,
     centers=3,
     n_features=4,
     random_state=42
 )
 
-# Convert to DataFrame
-data = pd.DataFrame(
+data=pd.DataFrame(
     X,
-    columns=[
-        'Feature1',
-        'Feature2',
-        'Feature3',
-        'Feature4'
-    ]
+    columns=['Feature 1','Feature 2', 'Feature 3', 'Feature 4']
 )
-print("Original Data:\n")
+print("Original Data:")
 print(data.head())
 
-# Feature Scaling
-scaler = StandardScaler()
+sc=StandardScaler()
+X_scaled=sc.fit_transform(data)
 
-X_scaled = scaler.fit_transform(data)
+model=PCA(n_components=2)
+X_pca=model.fit_transform(X_scaled)
 
-# PCA Model
-model = PCA(n_components=2)
-
-X_pca = model.fit_transform(X_scaled)
-
-# PCA DataFrame
-pca_data = pd.DataFrame(
-    X_pca,
-    columns=[
-        'Principal Component 1',
-        'Principal Component 2'
-    ]
+pca_data=pd.DataFrame(
+    X_pca,columns=['Singular Vector 1','Singular Vector 2']
 )
-
-# Data After Applying PCA
-print("Data After Applying PCA:\n")
+print("\nData After Applying PCA:")
 print(pca_data.head())
 
-# Explained Variance
-print("\nExplained Variance Ratio:")
+print("Explained Variance Ratio:")
 print(model.explained_variance_ratio_)
+print("Cumulative Variance:")
+print(model.explained_variance_ratio_.sum())
 
-# PCA Plot
-plt.figure(figsize=(7,5))
-
-plt.scatter(
-    X_pca[:,0],
-    X_pca[:,1],
-    c=y
-)
-
+plt.scatter(X_pca[:,0],X_pca[:,1],c=y)
 plt.xlabel("Principal Component 1")
 plt.ylabel("Principal Component 2")
-plt.title("PCA Dimensionality Reduction")
-
+plt.title("SVD Matrix Decomposition")
 plt.show()

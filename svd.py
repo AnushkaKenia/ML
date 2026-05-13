@@ -32,9 +32,8 @@ print("Original Data:\n")
 print(data.head())
 
 # Feature Scaling
-scaler = StandardScaler()
-
-X_scaled = scaler.fit_transform(data)
+sc= StandardScaler()
+X_scaled = sc.fit_transform(data)
 
 # SVD Model
 model = TruncatedSVD(n_components=2)
